@@ -35,12 +35,12 @@ def post_comentario(bar_id: int, datos: dict):
 
 @app.get('/api/bares/{bar_id}/eventos')
 def get_eventos(bar_id: int):
-    eventos = list(db["eventos"].find({"bar_id": bar_id}, {"_id": 0}))
+    eventos = list(db["Eventos"].find({"bar_id": bar_id}, {"_id": 0}))
     return eventos
 
 @app.post('/api/bares/{bar_id}/eventos')
 def post_evento(bar_id: int, datos: dict):
     datos['bar_id'] = bar_id
     datos['fecha_creacion'] = datetime.now().isoformat()
-    db["eventos"].insert_one(datos)
+    db["Eventos"].insert_one(datos)
     return {'mensaje': 'Evento guardado'}
